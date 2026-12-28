@@ -14,6 +14,10 @@ import Badges from "../components/Badge/Badges";
 import CenterButton from "../components/Utilities/CenterButton";
 import Button from "../components/Utilities/Button";
 import TimelineV2 from "../components/Timeline/TimelineV2";
+import {readPublicJson} from "../lib/static-content";
+import Type from "../components/Project/Type";
+import TimelineType from "../components/Timeline/Item/Type";
+import BadgeType from "../components/Badge/Type";
 
 const Chip = ({children}: { children: React.ReactNode }) => (
     <span className="inline-flex items-center whitespace-nowrap rounded-lg border border-gray-200/80 bg-white/60 px-2.5 py-1 text-xs font-medium text-gray-600 transition-colors hover:border-blue-500 hover:bg-blue-500 hover:text-white dark:border-white/10 dark:bg-white/5 dark:text-gray-300 dark:hover:border-blue-500 dark:hover:bg-blue-500 dark:hover:text-white">
@@ -38,7 +42,17 @@ const SkillCard = ({group}: { group: SkillGroup }) => (
     </div>
 );
 
-export default function Home() {
+export async function getStaticProps() {
+    return {
+        props: {
+            projects: readPublicJson<Type[]>("rest/en/home/projects.json"),
+            timeline: readPublicJson<TimelineType[]>("rest/en/home/timeline.json"),
+            badges: readPublicJson<BadgeType[]>("3parties/credly.json"),
+        },
+    };
+}
+
+export default function Home({projects, timeline, badges}: { projects: Type[], timeline: TimelineType[], badges: BadgeType[] }) {
     const {t, i18n} = useTranslation();
     const roles = t('hero.roles', {returnObjects: true}) as string[];
     const sequence = roles.flatMap((role) => [role, 2000]);
@@ -128,7 +142,7 @@ export default function Home() {
                 <SectionTitle subtitle={t('sections.experienceSubtitle')}>
                     {t('sections.experienceTitle')}
                 </SectionTitle>
-                <TimelineV2 src={"/rest/" + i18n.language + "/home/timeline.json"}/>
+                <TimelineV2 src={"/rest/" + i18n.language + "/home/timeline.json"} initialData={timeline}/>
                 <div className="mt-8">
                     <CenterButton href="/timeline">
                         {t('timeline.viewFull')}
@@ -138,7 +152,7 @@ export default function Home() {
                 <SectionTitle subtitle={t('sections.projectsSubtitle')}>
                     {t('sections.projectsTitle')}
                 </SectionTitle>
-                <Projects src={"/rest/" + i18n.language + "/home/projects.json"}/>
+                <Projects src={"/rest/" + i18n.language + "/home/projects.json"} initialData={projects}/>
                 <div className="mt-8">
                     <CenterButton href="/projects">
                         {t('projects.viewMore')}
@@ -152,7 +166,7 @@ export default function Home() {
                 <SectionTitle>
                     {t('sections.certificationsTitle')}
                 </SectionTitle>
-                <Badges/>
+                <Badges initialData={badges}/>
 
                 <Quote name={t('quotes.danceAuthor')}>
                     {t('quotes.dance')}

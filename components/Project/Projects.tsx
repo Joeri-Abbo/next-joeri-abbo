@@ -5,13 +5,14 @@ import Project from "./Project";
 import Type from "./Type";
 
 type Props = {
-    src: string
+    src: string;
+    initialData?: Type[];
 };
 
 const Projects = (props: Props) => {
     const {t} = useTranslation();
-    const [projects, setProjects] = useState<Type[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [projects, setProjects] = useState<Type[]>(props.initialData ?? []);
+    const [loading, setLoading] = useState(!props.initialData);
 
     useEffect(() => {
         let active = true;

@@ -13,13 +13,14 @@ import Briefcase from "../../public/icons/briefcase-solid.svg";
 import Sparkles from "../../public/icons/sparkles-solid.svg"
 
 type Props = {
-    src: string
+    src: string;
+    initialData?: Type[];
 };
 
 const TimelineV2 = (props: Props) => {
     const {t} = useTranslation();
-    const [items, setItems] = useState<Type[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [items, setItems] = useState<Type[]>(props.initialData ?? []);
+    const [loading, setLoading] = useState(!props.initialData);
 
     useEffect(() => {
         let active = true;

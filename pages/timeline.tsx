@@ -3,8 +3,14 @@ import Layout from "../sections/Layout";
 import Seo from "../components/Seo";
 import Timeline from "../components/Timeline/Timeline";
 import SectionTitle from "../components/Utilities/SectionTitle";
+import {readPublicJson} from "../lib/static-content";
+import TimelineType from "../components/Timeline/Item/Type";
 
-export default function TimelinePage() {
+export async function getStaticProps() {
+    return {props: {timeline: readPublicJson<TimelineType[]>("rest/en/timeline.json")}};
+}
+
+export default function TimelinePage({timeline}: { timeline: TimelineType[] }) {
     const {t, i18n} = useTranslation();
 
     return (
@@ -14,7 +20,7 @@ export default function TimelinePage() {
                 <SectionTitle subtitle={t('sections.experienceSubtitle')}>
                     {t('sections.experienceTitle')}
                 </SectionTitle>
-                <Timeline src={"/rest/" + i18n.language + "/timeline.json"}/>
+                <Timeline src={"/rest/" + i18n.language + "/timeline.json"} initialData={timeline}/>
             </main>
         </Layout>
     )
