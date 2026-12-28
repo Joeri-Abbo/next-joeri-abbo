@@ -11,7 +11,7 @@ export default function TimelinePage() {
         <Layout>
             <Seo title={t('meta.timeline.title')} description={t('meta.timeline.description')} path="/timeline"/>
             <main>
-                <SectionTitle subtitle={t('sections.experienceSubtitle')}>
+                <SectionTitle as="h1" subtitle={t('sections.experienceSubtitle')}>
                     {t('sections.experienceTitle')}
                 </SectionTitle>
                 <Timeline src={"/rest/" + i18n.language + "/timeline.json"}/>
