@@ -101,5 +101,14 @@
     "message": "Oops, this page does not exist.",
     "backHome": "Back to home",
     "imageAlt": "Meme shown on the page-not-found screen"
+  },
+  "terminal": {
+    "open": ">_ terminal",
+    "title": "joeri@abbo ~ terminal",
+    "close": "Close terminal",
+    "hint": "Type 'help' to see the commands. Esc closes the terminal.",
+    "placeholder": "type a command…",
+    "available": "Available commands:",
+    "notFound": "command not found: {{cmd}}. Type 'help'."
   }
 }
