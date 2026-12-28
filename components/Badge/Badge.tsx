@@ -11,7 +11,7 @@ const Badge = ({badge}: Props) => {
             <a href={"https://www.credly.com/badges/" + badge.id} target="_blank" rel="noreferrer"
                title={badge.name}>
                 <Image src={badge.image_url}
-                       className="m-auto hover:scale-125" alt="Me" width="180" height="180"/>
+                       className="m-auto hover:scale-125" alt={badge.name} width="180" height="180"/>
             </a>
         </div>
     )
