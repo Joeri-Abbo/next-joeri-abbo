@@ -4,13 +4,14 @@ type Props = {
     title: string;
     description: string;
     path?: string;
+    ogImage?: string;
 };
 
 const SITE_URL = 'https://joeriabbo.nl';
 
 const Seo = (props: Props) => {
     const url = SITE_URL + (props.path ?? '');
-    const image = `${SITE_URL}/me-square.png`;
+    const image = `${SITE_URL}${props.ogImage ?? '/me-square.png'}`;
 
     return (
         <Head>
