@@ -12,6 +12,7 @@ const Footer = () => {
         {href: "/", label: t('nav.home')},
         {href: "/timeline", label: t('nav.timeline')},
         {href: "/projects", label: t('nav.projects')},
+        {href: "/quiz", label: t('nav.quiz')},
     ];
 
     return (
