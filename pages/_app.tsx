@@ -4,6 +4,7 @@ import {ThemeProvider} from "next-themes";
 import {Inter} from 'next/font/google';
 import i18n from 'i18next';
 import {initReactI18next} from 'react-i18next';
+import Achievements from "../components/Achievements/Achievements";
 
 const inter = Inter({subsets: ['latin'], variable: '--font-inter'});
 
@@ -12,6 +13,7 @@ export default function App({Component, pageProps}: AppProps) {
         <ThemeProvider enableSystem={true} attribute="class">
             <div className={`${inter.variable} font-sans`}>
                 <Component {...pageProps} />
+                <Achievements/>
             </div>
         </ThemeProvider>
     );
