@@ -90,6 +90,7 @@
   },
   "notFound": {
     "message": "Oops, this page does not exist.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "imageAlt": "Meme shown on the page-not-found screen"
   }
 }

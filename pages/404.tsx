@@ -16,7 +16,7 @@ export default function FourOFour() {
                     <p className="mb-8 text-lg text-gray-600 dark:text-gray-300">
                         {t('notFound.message')}
                     </p>
-                    <Image src="/memes/meme2.png" className="mb-8 rounded-lg" alt="404" width="600" height="600"/>
+                    <Image src="/memes/meme2.png" className="mb-8 rounded-lg" alt={t('notFound.imageAlt')} width="600" height="600"/>
                     <CenterButton href="/">
                         {t('notFound.backHome')}
                     </CenterButton>
