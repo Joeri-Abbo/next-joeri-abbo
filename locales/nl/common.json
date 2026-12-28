@@ -91,6 +91,7 @@
   },
   "notFound": {
     "message": "Oeps, deze pagina bestaat niet.",
-    "backHome": "Terug naar home"
+    "backHome": "Terug naar home",
+    "imageAlt": "Meme op de pagina die niet bestaat"
   }
 }

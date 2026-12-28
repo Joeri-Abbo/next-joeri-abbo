@@ -3,8 +3,11 @@ import Col6 from "../Utilities/Col6";
 import Badge from "./Badge";
 import Type from "./Type";
 
+const PLACEHOLDERS = 12;
+
 const Badges = () => {
     const [badges, setBadges] = useState<Type[]>([]);
+    const [loaded, setLoaded] = useState(false);
     const [loading, setLoading] = useState(false);
     useEffect(() => {
         if (!loading) {
@@ -18,12 +21,20 @@ const Badges = () => {
                 .then((data) => {
                     setBadges(data)
                 })
+                .catch((error) => {
+                    console.error('Error fetching badges:', error);
+                })
+                .finally(() => setLoaded(true));
         }
     }, [loading, badges]);
 
     return (
         <Col6>
-            {badges.length > 0 ? (
+            {!loaded ? (
+                Array.from({length: PLACEHOLDERS}, (_, i) => (
+                    <div key={i} aria-hidden className="m-auto h-[180px] w-[180px] animate-pulse rounded-2xl bg-gray-200/60 dark:bg-white/5"/>
+                ))
+            ) : badges.length > 0 ? (
                 badges.map((badge: Type) => (
                     <Badge badge={badge} key={badge.id}/>
                 ))
