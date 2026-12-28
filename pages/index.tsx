@@ -18,6 +18,7 @@ import {readPublicJson} from "../lib/static-content";
 import Type from "../components/Project/Type";
 import TimelineType from "../components/Timeline/Item/Type";
 import BadgeType from "../components/Badge/Type";
+import Terminal from "../components/Terminal/Terminal";
 
 const Chip = ({children}: { children: React.ReactNode }) => (
     <span className="inline-flex items-center whitespace-nowrap rounded-lg border border-gray-200/80 bg-white/60 px-2.5 py-1 text-xs font-medium text-gray-600 transition-colors hover:border-blue-500 hover:bg-blue-500 hover:text-white dark:border-white/10 dark:bg-white/5 dark:text-gray-300 dark:hover:border-blue-500 dark:hover:bg-blue-500 dark:hover:text-white">
@@ -210,6 +211,7 @@ export default function Home({projects, timeline, badges}: { projects: Type[], t
                     </div>
                 </section>
             </main>
+            <Terminal projects={projects} skills={skillGroups}/>
         </Layout>
     )
 }

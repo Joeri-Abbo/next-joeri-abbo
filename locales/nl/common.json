@@ -93,5 +93,14 @@
     "message": "Oeps, deze pagina bestaat niet.",
     "backHome": "Terug naar home",
     "imageAlt": "Meme op de pagina die niet bestaat"
+  },
+  "terminal": {
+    "open": ">_ terminal",
+    "title": "joeri@abbo ~ terminal",
+    "close": "Terminal sluiten",
+    "hint": "Typ 'help' om de commando's te zien. Esc sluit de terminal.",
+    "placeholder": "typ een commando…",
+    "available": "Beschikbare commando's:",
+    "notFound": "commando niet gevonden: {{cmd}}. Typ 'help'."
   }
 }
