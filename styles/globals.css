@@ -59,3 +59,40 @@
 @utility text-gradient {
     @apply bg-linear-to-r from-blue-500 via-sky-500 to-indigo-500 bg-clip-text text-transparent;
 }
+
+@media print {
+    @page {
+        margin: 1.5cm;
+    }
+
+    /* Site chrome, controls and decoration do not belong on paper. */
+    header, footer, nav, button, summary, iframe, video, canvas, [role="button"], [aria-hidden="true"] {
+        display: none !important;
+    }
+
+    /* Light colours on white paper, regardless of the active theme. */
+    html, body, body * {
+        background: transparent !important;
+        color: #111 !important;
+        border-color: #bbb !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+    }
+
+    html, body {
+        background: #fff !important;
+    }
+
+    img {
+        max-height: 6cm;
+    }
+
+    h1, h2, h3, h4 {
+        break-after: avoid;
+    }
+
+    li, p, blockquote, [class*="rounded-"] {
+        break-inside: avoid;
+    }
+}
