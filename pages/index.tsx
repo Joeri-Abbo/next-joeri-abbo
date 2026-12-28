@@ -1,3 +1,4 @@
+import {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {TypeAnimation} from "react-type-animation";
 import Image from "next/image";
@@ -64,8 +65,32 @@ export async function getStaticProps() {
     };
 }
 
+const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+
 export default function Home({projects, timeline, badges}: { projects: Type[], timeline: TimelineType[], badges: BadgeType[] }) {
     const {t, i18n} = useTranslation();
+    const quotes = [
+        {text: 'Failure is not an option', name: 'Gene Kranz'},
+        {text: 'With great power comes great responsibility', name: 'Uncle Ben'},
+        {text: t('quotes.dance'), name: t('quotes.danceAuthor')},
+    ];
+    // Start at index 0 so server and first client render match; pick randomly after mount.
+    const [quoteIndex, setQuoteIndex] = useState(0);
+    const [spin, setSpin] = useState(false);
+    useEffect(() => {
+        setQuoteIndex(Math.floor(Math.random() * quotes.length));
+        let pos = 0;
+        const onKey = (e: KeyboardEvent) => {
+            const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+            pos = key === KONAMI[pos] ? pos + 1 : (key === KONAMI[0] ? 1 : 0);
+            if (pos === KONAMI.length) {
+                pos = 0;
+                setSpin(true);
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [quotes.length]);
     const roles = t('hero.roles', {returnObjects: true}) as string[];
     const sequence = roles.flatMap((role) => [role, 2000]);
 
@@ -126,7 +151,8 @@ export default function Home({projects, timeline, badges}: { projects: Type[], t
                                 <div className="relative">
                                     <div aria-hidden className="absolute -inset-4 rounded-full bg-linear-to-tr from-blue-500/30 to-indigo-500/30 blur-2xl"/>
                                     <Image src="/hero.jpeg"
-                                           className="relative h-72 w-72 rounded-full object-cover object-left shadow-2xl ring-4 ring-white dark:ring-gray-900 sm:h-80 sm:w-80"
+                                           onAnimationEnd={() => setSpin(false)}
+                                           className={"relative h-72 w-72 rounded-full object-cover object-left shadow-2xl ring-4 ring-white dark:ring-gray-900 sm:h-80 sm:w-80" + (spin ? " animate-[spin_1s_ease-in-out_1]" : "")}
                                            alt="Joeri Abbo"
                                            width="600" height="600" priority/>
                                 </div>
@@ -137,8 +163,8 @@ export default function Home({projects, timeline, badges}: { projects: Type[], t
                 </section>
 
                 <ScrollableAnchor id="quote">
-                    <Quote name="Gene Kranz">
-                        Failure is not an option
+                    <Quote name={quotes[quoteIndex].name}>
+                        {quotes[quoteIndex].text}
                     </Quote>
                 </ScrollableAnchor>
 
