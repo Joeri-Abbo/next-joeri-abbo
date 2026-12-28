@@ -89,6 +89,14 @@
     "tagline": "Mission Critical Engineer · Cloud & DevOps",
     "backToTop": "Naar boven"
   },
+  "achievements": {
+    "unlocked": "Badge vrijgespeeld",
+    "badges": {
+      "projects": "Projectverkenner",
+      "timeline": "Tijdreiziger",
+      "explorer": "Sitespeurder"
+    }
+  },
   "notFound": {
     "message": "Oeps, deze pagina bestaat niet.",
     "backHome": "Terug naar home",

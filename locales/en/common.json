@@ -89,6 +89,14 @@
     "tagline": "Mission Critical Engineer · Cloud & DevOps",
     "backToTop": "Back to top"
   },
+  "achievements": {
+    "unlocked": "Badge unlocked",
+    "badges": {
+      "projects": "Project explorer",
+      "timeline": "Time traveller",
+      "explorer": "Site explorer"
+    }
+  },
   "notFound": {
     "message": "Oops, this page does not exist.",
     "backHome": "Back to home",
