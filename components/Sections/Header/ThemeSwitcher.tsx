@@ -23,11 +23,11 @@ function ThemeSwitcher() {
 
         if (currentTheme === dark) {
             return (
-                <SunIcon className={classNames + colorClass} role="button" onClick={() => setTheme(light)}/>
+                <SunIcon className={classNames + colorClass} role="button" aria-label="Switch to light theme" onClick={() => setTheme(light)}/>
             )
         } else {
             return (
-                <MoonIcon className={classNames + colorClass} role="button" onClick={() => setTheme(dark)}/>
+                <MoonIcon className={classNames + colorClass} role="button" aria-label="Switch to dark theme" onClick={() => setTheme(dark)}/>
             )
         }
     };
