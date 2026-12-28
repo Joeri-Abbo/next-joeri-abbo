@@ -18,11 +18,11 @@ function LanguageSwitcher() {
 
         if (language === "nl") {
             return (
-                <FlagEn className={classNames} role="button" onClick={() => onToggleLanguageClick("en")}/>
+                <FlagEn className={classNames} role="button" aria-label="Switch to English" onClick={() => onToggleLanguageClick("en")}/>
             )
         } else {
             return (
-                <FlagNl className={classNames} role="button" onClick={() => onToggleLanguageClick("nl")}/>
+                <FlagNl className={classNames} role="button" aria-label="Switch to Dutch" onClick={() => onToggleLanguageClick("nl")}/>
             )
         }
     };
