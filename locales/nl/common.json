@@ -3,7 +3,8 @@
   "nav": {
     "home": "Home",
     "timeline": "Tijdlijn",
-    "projects": "Projecten"
+    "projects": "Projecten",
+    "menu": "Menu"
   },
   "meta": {
     "home": {
