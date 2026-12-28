@@ -5,9 +5,13 @@ import Type from "./Type";
 
 const PLACEHOLDERS = 12;
 
-const Badges = () => {
-    const [badges, setBadges] = useState<Type[]>([]);
-    const [loaded, setLoaded] = useState(false);
+type Props = {
+    initialData?: Type[];
+};
+
+const Badges = (props: Props) => {
+    const [badges, setBadges] = useState<Type[]>(props.initialData ?? []);
+    const [loaded, setLoaded] = useState(!!props.initialData);
     const [loading, setLoading] = useState(false);
     useEffect(() => {
         if (!loading) {

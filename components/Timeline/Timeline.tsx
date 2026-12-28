@@ -6,12 +6,13 @@ import {useTranslation} from "react-i18next";
 import Type from "./Item/Type";
 
 type Props = {
-    src: string
+    src: string;
+    initialData?: Type[];
 };
 const Timeline = (props: Props) => {
     const {t} = useTranslation();
-    const [items, setItems] = useState<Type[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [items, setItems] = useState<Type[]>(props.initialData ?? []);
+    const [loading, setLoading] = useState(!props.initialData);
 
     useEffect(() => {
         let active = true;
