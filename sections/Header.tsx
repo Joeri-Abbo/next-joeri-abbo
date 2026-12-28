@@ -57,6 +57,9 @@ const Header = () => {
                                     {link.label}
                                 </Link>
                             ))}
+                            <div className="mt-1 border-t border-gray-200 px-4 pt-3 dark:border-gray-800">
+                                <Socials/>
+                            </div>
                         </div>
                     </details>
                     <div className="hidden sm:block">
