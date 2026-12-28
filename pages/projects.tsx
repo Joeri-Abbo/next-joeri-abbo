@@ -15,7 +15,7 @@ export default function ProjectsPage({projects}: { projects: Type[] }) {
 
     return (
         <Layout>
-            <Seo title={t('meta.projects.title')} description={t('meta.projects.description')} path="/projects"/>
+            <Seo title={t('meta.projects.title')} description={t('meta.projects.description')} path="/projects" ogImage="/og/projects.png"/>
             <main>
                 <SectionTitle as="h1" subtitle={t('sections.projectsSubtitle')}>
                     {t('sections.projectsTitle')}

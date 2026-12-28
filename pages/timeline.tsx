@@ -15,7 +15,7 @@ export default function TimelinePage({timeline}: { timeline: TimelineType[] }) {
 
     return (
         <Layout>
-            <Seo title={t('meta.timeline.title')} description={t('meta.timeline.description')} path="/timeline"/>
+            <Seo title={t('meta.timeline.title')} description={t('meta.timeline.description')} path="/timeline" ogImage="/og/timeline.png"/>
             <main>
                 <SectionTitle as="h1" subtitle={t('sections.experienceSubtitle')}>
                     {t('sections.experienceTitle')}

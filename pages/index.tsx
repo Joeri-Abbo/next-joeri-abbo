@@ -81,7 +81,7 @@ export default function Home({projects, timeline, badges}: { projects: Type[], t
 
     return (
         <Layout>
-            <Seo title={t('meta.home.title')} description={t('meta.home.description')}/>
+            <Seo title={t('meta.home.title')} description={t('meta.home.description')} ogImage="/og/home.png"/>
             <main>
                 <section className="relative min-h-[88vh]">
                     <div aria-hidden
