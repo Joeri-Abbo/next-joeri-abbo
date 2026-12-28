@@ -11,7 +11,7 @@ export default function ProjectsPage() {
         <Layout>
             <Seo title={t('meta.projects.title')} description={t('meta.projects.description')} path="/projects"/>
             <main>
-                <SectionTitle subtitle={t('sections.projectsSubtitle')}>
+                <SectionTitle as="h1" subtitle={t('sections.projectsSubtitle')}>
                     {t('sections.projectsTitle')}
                 </SectionTitle>
                 <Projects src={"/rest/" + i18n.language + "/projects.json"}/>
