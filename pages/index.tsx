@@ -23,6 +23,8 @@ const Chip = ({children}: { children: React.ReactNode }) => (
 
 type SkillGroup = { title: string, icon: string, items: string[], span?: boolean };
 
+const SKILLS_VISIBLE = 5;
+
 const SkillCard = ({group}: { group: SkillGroup }) => (
     <div className={"group relative overflow-hidden rounded-3xl border border-gray-200/70 bg-white/70 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10 dark:border-white/10 dark:bg-white/[0.03] " + (group.span ? "lg:col-span-2" : "")}>
         <div aria-hidden className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-linear-to-br from-blue-500/20 to-indigo-500/20 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"/>
@@ -33,8 +35,18 @@ const SkillCard = ({group}: { group: SkillGroup }) => (
             <h3 className="font-semibold tracking-tight text-gray-900 dark:text-white">{group.title}</h3>
         </div>
         <div className="relative flex flex-wrap gap-2">
-            {group.items.map((item) => <Chip key={item}>{item}</Chip>)}
+            {group.items.slice(0, SKILLS_VISIBLE).map((item) => <Chip key={item}>{item}</Chip>)}
         </div>
+        {group.items.length > SKILLS_VISIBLE && (
+            <details className="relative mt-3">
+                <summary className="cursor-pointer list-none text-xs font-medium text-blue-600 hover:underline dark:text-blue-400">
+                    +{group.items.length - SKILLS_VISIBLE} more
+                </summary>
+                <div className="mt-3 flex flex-wrap gap-2">
+                    {group.items.slice(SKILLS_VISIBLE).map((item) => <Chip key={item}>{item}</Chip>)}
+                </div>
+            </details>
+        )}
     </div>
 );
 
