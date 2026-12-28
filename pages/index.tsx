@@ -16,6 +16,7 @@ import Button from "../components/Utilities/Button";
 import TimelineV2 from "../components/Timeline/TimelineV2";
 import {readPublicJson} from "../lib/static-content";
 import Type from "../components/Project/Type";
+import LocalTime from "../components/Utilities/LocalTime";
 import TimelineType from "../components/Timeline/Item/Type";
 import BadgeType from "../components/Badge/Type";
 
@@ -93,6 +94,7 @@ export default function Home({projects, timeline, badges}: { projects: Type[], t
                                 <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-sm font-medium text-blue-600 dark:text-blue-400">
                                     <span className="h-2 w-2 animate-pulse rounded-full bg-green-500"/>
                                     {t('hero.badge')} · {t('hero.location')}
+                                    <LocalTime/>
                                 </span>
                                 <h1 className="mt-5 pb-1 text-5xl font-extrabold leading-[1.1] tracking-tight sm:text-7xl">
                                     <span className="text-gradient">Joeri Abbo</span>
